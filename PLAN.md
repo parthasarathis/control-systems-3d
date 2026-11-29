@@ -1,0 +1,37 @@
+# ControlLab 3D — development and instructional design plan
+
+## Purpose
+An independent, self-paced virtual textbook and laboratory aligned to the earlier identified KLE Tech Control Systems Design and Practice course. This is not an official university publication. The DC motor is Module 1.1 within Chapter 1, not a separate chapter. All course coverage should be checked against the applicable official regulation before formal use.
+
+## Learning pattern
+Understand → Predict → Experiment → Observe → Analyse → Apply. Each stage provides a short narrative, a concrete manipulation, a question with corrective feedback, and a link to the next stage. Students may revisit any stage; completion requires all ten correct checkpoints. Checkpoints measure conceptual answers, not whether a student actually performed an experiment. No student account or server is needed. Progress is stored locally when browser storage is available.
+
+## Module 1.1 — Why feedback matters (52 minutes estimated)
+| Stage | Minutes | Narrative and experiment | Checkpoint |
+|---|---:|---|---|
+| 1. Conveyor problem | 4 | A conveyor must hold 1000 RPM under variable load. Predict what happens. | Identify the controlled output. |
+| 2. Meet the motor | 5 | Voltage produces current and torque; speed increases until torque balance. Vary voltage. | Identify the manipulated variable. |
+| 3. Open-loop configuration | 4 | Set the nominal voltage. The driver does not use output speed. | Distinguish measurement for observation from feedback. |
+| 4. Disturbance | 6 | Apply 0.12 N·m shaft load to both motors. Compare equilibrium speeds. | Predict open-loop speed reduction. |
+| 5. Sensor | 5 | Read encoder frequency; calculate N = 60f/P for P = 20. | Calculate frequency at 1500 RPM. |
+| 6. Negative feedback | 6 | Trace reference, comparator, controller, driver, plant and sensor. | Calculate signed error. |
+| 7. Proportional feedback | 5 | Disable integral action and vary Kp; note residual error. | Explain steady error under load. |
+| 8. Integral action and limits | 6 | Enable Ki; compare error. Demand 2500 RPM with 0.18 N·m load to see saturation. | Recognise actuator limits. |
+| 9. Mathematical model | 6 | Read differential equations and export current, voltage, speed and load. | Locate mechanical load in the equations. |
+| 10. Engineering application | 5 | Reset and repeat fair comparison. Write a conclusion. | Select an appropriate control architecture. |
+
+## Model and validation
+Two identical armature-controlled DC motors; states are current, angular velocity and (closed-loop only) integral of speed error. R=2 Ω, L=0.08 H, Ke=0.08 V·s/rad, Kt=0.08 N·m/A, J=0.002 kg·m², B=0.0002 N·m·s/rad. Example values only. 24 V one-quadrant drive and ideal encoder. Nominal feedforward is calculated using no-load steady state; PI adds error correction. RK4 at 1 ms; conditional integration prevents windup. Mechanical zero-speed stop prevents reverse rotation in the educational model. Visual rotation intentionally slowed. No electromagnetic field or contact physics is simulated. Numerical verification: no load both 1000 RPM; load 0.12 N·m open 662.966 RPM, PI 1000 RPM and 11.901 V; P only 883.070 RPM; 2500 RPM and 0.18 N·m load gives 2190.721 RPM with 24 V saturation. Figures rounded.
+
+## Implementation phases
+1. Working Module 1.1: self-contained HTML/CSS/JS, Three.js motors (pinned CDN), fallback 2D schematic, live chart, controls, quizzes and CSV export.
+2. Refine based on student feedback: visual labels, animated signal tracing and encoder pulses, predictor input and measured experiment records, accessible keyboard camera controls, optional offline vendored dependencies, and faculty mode.
+3. Chapter 1 extension: water tank, temperature system, electrical RLC and mechanical mass-spring-damper; add system analogies.
+4. Chapter 2: transfer functions, block diagram reduction, signal flow graphs and DC servomotor.
+5. Chapter 3: time response, steady-state errors, pole/zero connections and performance measures.
+6. Chapter 4: stability and Routh–Hurwitz; Chapter 5: root locus; Chapter 6: Bode/Nyquist and margins.
+7. Chapters 7–8: lead/lag/lead-lag and root-locus compensator design.
+8. Validate numerics against analytical reference solutions and MATLAB/Octave; test browser compatibility, responsiveness, accessibility, and learning outcomes with students.
+
+## Deployment
+Proposed public repo `parthasarathis/control-systems-3d`. Create an empty repo with README on GitHub; copy index.html and this plan to its root, commit to main, then Settings → Pages → Deploy from a branch → main / (root). The expected project URL is https://parthasarathis.github.io/control-systems-3d/ after successful deployment. No repository has been created or changed by this build. GitHub Pages is public; do not put student personal data into the repository. No build step is required for the sample. When expanded, refactor to modular JS/Vite and add CI tests.
