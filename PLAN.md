@@ -31,6 +31,16 @@ Two identical tanks, A = 0.025 m², maximum height 1 m. Outflow Qout = 0.6 v sqr
 
 Status: Module 1.2 source implemented and committed. Browser and mobile verification pending.
 
+
+## Mathematics workshop (Modules 1.1 and 1.2)
+Implemented shared math-lab.js / math-lab.css. Each lesson includes ten guided derivation steps with individual equation reveal, explanations, checkpoint questions, saved progress, KaTeX 0.16.11 rendered LaTeX (raw TeX fallback), and print-ready complete derivations.
+- Motor: KVL, Newton's rotational law, zero-initial-condition Laplace transformation, current elimination, voltage-to-speed plant G, load torque transfer Gd, textbook P/PI and actual nominal feedforward reference response. Example D=0.00016s²+0.004016s+0.0068.
+- Tank: volume balance, Torricelli law, equilibrium, Taylor linearisation including valve disturbance, plant G=1/(25s+0.387298) at h0=0.6 m, textbook P/PI and actual local nominal feedforward. Physical comparison uses nonlinear square-root outflow and pump/tank limits.
+- Explorer: parameter sliders, import original simulation controller gains, input selection (plant, reference, disturbance), step/ramp-then-hold, open/P/PI, textbook vs feedforward configuration, automatically evaluated numerator/denominator, block representation, poles/zeros, DC gain and linear versus physically limited response. CSV and MATLAB/Octave code exports.
+- Physical parameter sliders affect an independent mathematical model, not original Three.js experiment. Linear models assume ideal sensing, zero initial deviations and no actuator saturation; tank models additionally assume small deviations about a positive operating height. 
+- Tests: tests/math-lab.test.js, run with node. 18 combinations of plant/reference/disturbance and open/P/PI plus feedforward, Ki=0, small/large tank perturbations and saturation checks. Browser rendering, KaTeX CDN loading, mobile testing and student learning outcome evaluation still pending.
+- Future enhancements: animated connection of equation symbols to physical 3D components, impulse-response analysis, voice narration, more accessible diagram explanations and integrated faculty mode. Reuse shared workshop pattern for Module 1.3.
+
 ## Implementation phases
 1. Working Module 1.1: self-contained HTML/CSS/JS, Three.js motors (pinned CDN), fallback 2D schematic, live chart, controls, quizzes and CSV export.
 2. Refine based on student feedback: visual labels, animated signal tracing and encoder pulses, predictor input and measured experiment records, accessible keyboard camera controls, optional offline vendored dependencies, and faculty mode.
