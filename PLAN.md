@@ -23,6 +23,14 @@ Understand → Predict → Experiment → Observe → Analyse → Apply. Each st
 ## Model and validation
 Two identical armature-controlled DC motors; states are current, angular velocity and (closed-loop only) integral of speed error. R=2 Ω, L=0.08 H, Ke=0.08 V·s/rad, Kt=0.08 N·m/A, J=0.002 kg·m², B=0.0002 N·m·s/rad. Example values only. 24 V one-quadrant drive and ideal encoder. Nominal feedforward is calculated using no-load steady state; PI adds error correction. RK4 at 1 ms; conditional integration prevents windup. Mechanical zero-speed stop prevents reverse rotation in the educational model. Visual rotation intentionally slowed. No electromagnetic field or contact physics is simulated. Numerical verification: no load both 1000 RPM; load 0.12 N·m open 662.966 RPM, PI 1000 RPM and 11.901 V; P only 883.070 RPM; 2500 RPM and 0.18 N·m load gives 2190.721 RPM with 24 V saturation. Figures rounded.
 
+
+## Module 1.2 — Keeping the water level steady (45 minutes)
+Ten narrative stages: factory water supply (4), tank and pump (4), open loop (4), demand disturbance (5), hydrostatic sensor (4), negative feedback (5), P control (5), PI and limits (5), nonlinear model (5), engineering challenge (4). Each stage includes an experiment and a checkpoint; local progress is separate from Module 1.1.
+
+Two identical tanks, A = 0.025 m², maximum height 1 m. Outflow Qout = 0.6 v sqrt(h) L/s, where h is in m and v is the valve opening relative to nominal. Inflow capped at 1.2 L/s. RK4 at 20 ms and 10× simulated time. Ideal pressure sensor p = ρgh; optional Three.js 3D view and animated SVG fallback, flow/level/error display, chart and CSV export. At 60 cm and 150% outlet, numerically verified equilibria: open loop 26.6667 cm, P (Kp=1.2 L/s/m) 47.2020 cm, PI (Ki=0.07 L/s/m/s) 60 cm. At 90 cm target and 250% outlet, maximum feasible equilibrium is 64 cm. These are illustrative educational models, not physical test results.
+
+Status: Module 1.2 source implemented and committed. Browser and mobile verification pending.
+
 ## Implementation phases
 1. Working Module 1.1: self-contained HTML/CSS/JS, Three.js motors (pinned CDN), fallback 2D schematic, live chart, controls, quizzes and CSV export.
 2. Refine based on student feedback: visual labels, animated signal tracing and encoder pulses, predictor input and measured experiment records, accessible keyboard camera controls, optional offline vendored dependencies, and faculty mode.
@@ -34,4 +42,4 @@ Two identical armature-controlled DC motors; states are current, angular velocit
 8. Validate numerics against analytical reference solutions and MATLAB/Octave; test browser compatibility, responsiveness, accessibility, and learning outcomes with students.
 
 ## Deployment
-Proposed public repo `parthasarathis/control-systems-3d`. Create an empty repo with README on GitHub; copy index.html and this plan to its root, commit to main, then Settings → Pages → Deploy from a branch → main / (root). The expected project URL is https://parthasarathis.github.io/control-systems-3d/ after successful deployment. No repository has been created or changed by this build. GitHub Pages is public; do not put student personal data into the repository. No build step is required for the sample. When expanded, refactor to modular JS/Vite and add CI tests.
+Proposed public repo `parthasarathis/control-systems-3d`. Create an empty repo with README on GitHub; copy index.html and this plan to its root, commit to main, then Settings → Pages → Deploy from a branch → main / (root). The expected project URL is https://parthasarathis.github.io/control-systems-3d/ after successful deployment. Repository created and Modules 1.1–1.2 committed; Pages configured by owner. Live deployment status requires verification. GitHub Pages is public; do not put student personal data into the repository. No build step is required for the sample. When expanded, refactor to modular JS/Vite and add CI tests.
