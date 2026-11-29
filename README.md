@@ -17,3 +17,12 @@ GitHub Pages: enable deployment from the main branch / root in repository Settin
 - [1.2 Water-level control](water-tank.html): twin tanks, pressure sensor, adjustable pump and outlet, P/PI control, ten guided stages, CSV export. See PLAN.md for reference equilibria.
 
 Live site (after Pages deployment): https://parthasarathis.github.io/control-systems-3d/
+
+## Mathematics workshops
+
+- [DC motor: stepwise derivation and transfer-function explorer](index.html#math-lab)
+- [Water tank: nonlinear modelling, linearisation and transfer functions](water-tank.html#math-lab)
+
+Both use KaTeX for LaTeX rendering, show open-loop/P/PI transfer functions and poles, and compare linear predictions with physical models. The workshop is independent from the live 3D experiment; import its current gains to compare. Print all derivations, export CSV and copy MATLAB/Octave code.
+
+Run numerical regression tests: `node tests/math-lab.test.js`. Browser/WebGL/KaTeX compatibility testing is pending.
