@@ -1,4 +1,3 @@
-/* Single source of truth for the global ControlLab 3D course roadmap. */
 window.CONTROLLAB_COURSE = [
   {
     "n": 1,
@@ -51,7 +50,7 @@ window.CONTROLLAB_COURSE = [
         "lab": "Interactive circuit with animated charge/current, RC/RL/RLC selectable topology and component sliders.",
         "math": "KCL/KVL → capacitor/inductor constitutive laws → first/second-order ODEs → Laplace impedances and input/output transfer functions.",
         "assessment": "Derive RC output; predict RLC ringing and verify limiting cases.",
-        "url": null
+        "url": "electrical.html"
       },
       {
         "id": "1.5",
