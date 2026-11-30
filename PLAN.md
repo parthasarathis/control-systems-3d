@@ -41,6 +41,10 @@ Implemented shared math-lab.js / math-lab.css. Each lesson includes ten guided d
 - Tests: tests/math-lab.test.js, run with node. 18 combinations of plant/reference/disturbance and open/P/PI plus feedforward, Ki=0, small/large tank perturbations and saturation checks. Browser rendering, KaTeX CDN loading, mobile testing and student learning outcome evaluation still pending.
 - Future enhancements: animated connection of equation symbols to physical 3D components, impulse-response analysis, voice narration, more accessible diagram explanations and integrated faculty mode. Reuse shared workshop pattern for Module 1.3.
 
+
+## Module 1.3 — Temperature control (50 minutes)
+Implemented temperature.html with ten integrated narrative and mathematical checkpoints, equation reveal, optional Three.js oven view and 2D fallback, live open/P/PI and local linear comparison, adjustable thermal capacitance, conductance, ambient, power and gains, transfer-function selector, poles, CSV and MATLAB/Octave export. Baseline: C=200 J/K, G=2 W/K, ambient 25 °C, target 80 °C, nominal power 110 W, 300 W limit. Door doubles G: open 52.5 °C, P (Kp=5) 67.78 °C, PI (Ki=0.08) 80 °C. At 120 °C requested and G=4, maximum equilibrium 100 °C. Nominal plant 1/(200s+2); actual PI reference (7s+0.08)/(200s²+7s+0.08). Local door perturbation input δG has coefficient −55 W/(W/K); small deviations only. Initial source syntax and numerical equilibrium checks passed; second independent analytical/source pass 100 assertions plus correction of dynamic ID collision. Live GitHub Pages and screenshot not yet verified. Next: 1.4 Electrical system modelling.
+
 ## Implementation phases
 1. Working Module 1.1: self-contained HTML/CSS/JS, Three.js motors (pinned CDN), fallback 2D schematic, live chart, controls, quizzes and CSV export.
 2. Refine based on student feedback: visual labels, animated signal tracing and encoder pulses, predictor input and measured experiment records, accessible keyboard camera controls, optional offline vendored dependencies, and faculty mode.
