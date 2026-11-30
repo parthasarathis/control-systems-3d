@@ -51,7 +51,7 @@ window.CONTROLLAB_COURSE = [
         "math": "KCL/KVL → capacitor/inductor constitutive laws → first/second-order ODEs → Laplace impedances and input/output transfer functions.",
         "assessment": "Derive RC output; predict RLC ringing and verify limiting cases.",
         "url": "electrical.html",
-        "verification": "Analytical regression passed; browser verification pending"
+        "verification": "Analytical regression passed; electrical-specific browser tests configured, execution pending"
       },
       {
         "id": "1.5",
