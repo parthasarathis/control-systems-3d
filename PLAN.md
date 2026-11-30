@@ -57,3 +57,6 @@ Implemented temperature.html with ten integrated narrative and mathematical chec
 
 ## Deployment
 Public repository `parthasarathis/control-systems-3d`, with GitHub Pages configured by the owner. Course home: https://parthasarathis.github.io/control-systems-3d/. `index.html` is now the course landing page; `motor.html` and `water-tank.html` are separate lessons. `course-data.js` is the machine-readable roadmap used to generate the current static catalogue and `COURSE_PLAN.md`; update the catalogue and status together when releasing a new module. Browser progress keys are unchanged. Legacy home mathematics anchors redirect to the motor mathematics workshop. GitHub Pages deployment and Chromium local-source rendering passed for the three-module release; direct live URL rendering remains unverified. GitHub Pages is public; do not put student personal data into the repository. No build step is required.
+
+## Module 1.4 electrical modelling
+Implemented RC, RL and RLC series circuits with ideal proportional feedback, additive source disturbance, RK4 response, SVG circuit and plot, LaTeX derivations, worked example, checkpoints and exports. Numerical nominal cases passed; browser and deployment verification pending. Next: 1.5 Mechanical system modelling after verification.
