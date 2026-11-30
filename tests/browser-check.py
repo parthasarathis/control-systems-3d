@@ -67,6 +67,34 @@ with sync_playwright() as p:
             page.screenshot(path=str(OUT/"temperature-experiment.png"),full_page=True,animations="disabled")
             page.locator("#math-lab").scroll_into_view_if_needed()
             page.screenshot(path=str(OUT/"temperature-math.png"),full_page=False,animations="disabled")
+        elif slug=="electrical":
+            assert page.locator("#result").inner_text().startswith("Final sampled voltage:")
+            for kind in ("RC","RL","RLC"):
+                page.locator("#type").select_option(kind)
+                assert page.locator("#plot polyline").count()==1
+                assert page.locator("#l").is_disabled()==(kind=="RC")
+                assert page.locator("#c").is_disabled()==(kind=="RL")
+            page.locator("#closed").check()
+            assert page.locator("#k").is_enabled()
+            page.locator("#d").fill("1")
+            assert "predicted steady state: 3.6667 V" in page.locator("#result").inner_text()
+            with page.expect_download() as download:
+                page.locator("#csv").click()
+            assert download.value.suggested_filename=="electrical.csv"
+            assert Path(download.value.path()).read_text().startswith("time_s,output_V")
+            page.locator("#quiz button").first.click()
+            assert "1/3" in page.locator("#progress").inner_text()
+            page.reload(wait_until="domcontentloaded")
+            assert "1/3" in page.locator("#progress").inner_text()
+            page.locator("#type").select_option("RLC")
+            page.locator("#closed").check()
+            page.locator("#plot").scroll_into_view_if_needed()
+            page.screenshot(path=str(OUT/"electrical-experiment.png"),full_page=False,animations="disabled")
+            page.locator("#math-lab details").evaluate_all("(els)=>els.forEach(e=>e.open=true)")
+            page.locator("#math-lab").scroll_into_view_if_needed()
+            page.screenshot(path=str(OUT/"electrical-math.png"),full_page=False,animations="disabled")
+            page.goto(base+"index.html",wait_until="domcontentloaded")
+            assert "1/3" in page.locator('[data-progress="1.4"]').inner_text()
         else:
             page.screenshot(path=str(OUT/(slug+".png")),full_page=False,animations="disabled")
         assert not errors,errors
