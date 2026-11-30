@@ -1,28 +1,29 @@
-# control-systems-3d
+# ControlLab 3D
 
-## ControlLab 3D
+**Learn. Simulate. Derive. Design.**
 
-Chapter 1 / Module 1.1 — Why feedback matters: open-loop and closed-loop DC motor speed control.
+An independent, free-to-access educational resource for control systems engineering. Open to students, educators, engineers and self-learners worldwide. Original guided lessons, Three.js physical simulations, mathematical derivations, transfer functions and numerical experiments.
 
-Open `index.html` in a modern browser or serve this folder with `python3 -m http.server 8000`. The Three.js view requires internet and WebGL; the numerical simulation has a 2D fallback. See [PLAN.md](PLAN.md) for the guided learning sequence.
+## Start learning
 
-To reproduce the comparison, reset, allow the motors to reach 1000 RPM, apply 0.12 N·m load and compare open-loop and PI responses. The model uses assumed educational parameters.
+- [Course home](https://parthasarathis.github.io/control-systems-3d/) — eight chapters, 40 planned modules, search, filters and local progress.
+- [1.1 DC motor speed and feedback](motor.html) · [mathematics](motor.html#math-lab)
+- [1.2 Water-level control](water-tank.html) · [mathematics](water-tank.html#math-lab)
 
-GitHub Pages: enable deployment from the main branch / root in repository Settings.
+Two initial lessons are implemented; the other 38 are clearly marked planned. See the [complete course development blueprint](COURSE_PLAN.md) and [implementation notes](PLAN.md). Estimated full study time is 2,255 minutes (about 37.6 hours); this is a suggested study pathway, not a formal credit or certification scheme.
 
+## Run locally
 
-## Chapter 1 modules
+Serve this folder with `python3 -m http.server 8000` and visit `http://localhost:8000/`. No build system, login or backend required. Three.js and KaTeX load external libraries; 2D and text fallbacks are included. Progress is stored locally in the browser.
 
-- [1.1 DC motor speed control](index.html)
-- [1.2 Water-level control](water-tank.html): twin tanks, pressure sensor, adjustable pump and outlet, P/PI control, ten guided stages, CSV export. See PLAN.md for reference equilibria.
+## Verification
 
-Live site (after Pages deployment): https://parthasarathis.github.io/control-systems-3d/
+Run `node tests/math-lab.test.js` for numerical regression tests. Models use illustrative engineering parameters; they do not represent validated commercial hardware. Full browser, mobile and accessibility testing and classroom evaluation remain pending.
 
-## Mathematics workshops
+## Contributing
 
-- [DC motor: stepwise derivation and transfer-function explorer](index.html#math-lab)
-- [Water tank: nonlinear modelling, linearisation and transfer functions](water-tank.html#math-lab)
+Use GitHub issues to suggest topics, report mathematical errors and propose improvements. The catalogue snapshot in index.html and the machine-readable course-data.js and COURSE_PLAN.md should be kept aligned when adding modules. For the next module, reuse the shared mathematics workshop and original narrative style. Do not publish student personal information or copy copyrighted textbook materials. Free access does not itself grant reuse rights; an explicit content and source-code license should be selected by the repository owner.
 
-Both use KaTeX for LaTeX rendering, show open-loop/P/PI transfer functions and poles, and compare linear predictions with physical models. The workshop is independent from the live 3D experiment; import its current gains to compare. Print all derivations, export CSV and copy MATLAB/Octave code.
+## Further reading
 
-Run numerical regression tests: `node tests/math-lab.test.js`. Browser/WebGL/KaTeX compatibility testing is pending.
+Norman S. Nise, *Control Systems Engineering*; Katsuhiko Ogata, *Modern Control Engineering*; Benjamin C. Kuo and Farid Golnaraghi, *Automatic Control Systems*. Independent examples and derivations are provided.
