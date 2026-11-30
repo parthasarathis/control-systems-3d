@@ -21,6 +21,7 @@ jobs:
         run: |
           node tests/math-lab.test.js
           node tests/thermal.test.js
+          node tests/electrical.test.js
       - name: Install Chromium test environment
         run: |
           python -m pip install playwright
