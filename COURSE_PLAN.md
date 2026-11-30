@@ -49,7 +49,7 @@ Start with real engineering problems, feedback and conservation laws.
 
 ### 1.3 Temperature control
 
-**Status:** Initial lesson implemented; analytical and source checks passed, live browser/Pages verification pending.  
+**Status:** Implemented; analytical and numerical verification, Chromium desktop/mobile lesson smoke tests and Pages deployment passed. Direct live URL inspection pending.  
 **Study time / level:** 50 min · Beginner  
 **Prerequisites:** 1.1
 
