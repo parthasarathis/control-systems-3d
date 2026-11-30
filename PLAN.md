@@ -60,3 +60,6 @@ Public repository `parthasarathis/control-systems-3d`, with GitHub Pages configu
 
 ## Module 1.4 electrical modelling
 Implemented RC, RL and RLC series circuits with ideal proportional feedback, additive source disturbance, RK4 response, SVG circuit and plot, LaTeX derivations, worked example, checkpoints and exports. Numerical nominal cases passed; browser and deployment verification pending. Next: 1.5 Mechanical system modelling after verification.
+
+## Module 1.4 verification follow-up
+Corrected RK4 handling of the midpoint source disturbance (no premature endpoint forcing), MATLAB/Octave delayed-step export and quiz answer ordering. Independent closed-form comparison: 162 configurations, 97,362 sample assertions, maximum absolute error 1.986e-7 V. Browser and live deployment verification remain pending. Run `node tests/electrical.test.js`.
