@@ -1,7 +1,7 @@
 # ControlLab 3D — development and instructional design plan
 
 ## Purpose
-An independent, self-paced virtual textbook and laboratory aligned to the earlier identified KLE Tech Control Systems Design and Practice course. This is not an official university publication. The DC motor is Module 1.1 within Chapter 1, not a separate chapter. All course coverage should be checked against the applicable official regulation before formal use.
+An independent, self-paced virtual textbook and laboratory for control systems engineering, accessible to learners worldwide. The course uses original explanations and educational models. The DC motor is Module 1.1 within Chapter 1. See [COURSE_PLAN.md](COURSE_PLAN.md) for the complete 40-module development blueprint.
 
 ## Learning pattern
 Understand → Predict → Experiment → Observe → Analyse → Apply. Each stage provides a short narrative, a concrete manipulation, a question with corrective feedback, and a link to the next stage. Students may revisit any stage; completion requires all ten correct checkpoints. Checkpoints measure conceptual answers, not whether a student actually performed an experiment. No student account or server is needed. Progress is stored locally when browser storage is available.
@@ -52,4 +52,4 @@ Implemented shared math-lab.js / math-lab.css. Each lesson includes ten guided d
 8. Validate numerics against analytical reference solutions and MATLAB/Octave; test browser compatibility, responsiveness, accessibility, and learning outcomes with students.
 
 ## Deployment
-Proposed public repo `parthasarathis/control-systems-3d`. Create an empty repo with README on GitHub; copy index.html and this plan to its root, commit to main, then Settings → Pages → Deploy from a branch → main / (root). The expected project URL is https://parthasarathis.github.io/control-systems-3d/ after successful deployment. Repository created and Modules 1.1–1.2 committed; Pages configured by owner. Live deployment status requires verification. GitHub Pages is public; do not put student personal data into the repository. No build step is required for the sample. When expanded, refactor to modular JS/Vite and add CI tests.
+Public repository `parthasarathis/control-systems-3d`, with GitHub Pages configured by the owner. Course home: https://parthasarathis.github.io/control-systems-3d/. `index.html` is now the course landing page; `motor.html` and `water-tank.html` are separate lessons. `course-data.js` is the machine-readable roadmap used to generate the current static catalogue and `COURSE_PLAN.md`; update the catalogue and status together when releasing a new module. Browser progress keys are unchanged. Legacy home mathematics anchors redirect to the motor mathematics workshop. Live deployment and browser rendering require verification. GitHub Pages is public; do not put student personal data into the repository. No build step is required.
