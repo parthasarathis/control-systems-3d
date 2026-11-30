@@ -18,7 +18,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Existing numerical regression checks
-        run: node tests/math-lab.test.js
+        run: |
+          node tests/math-lab.test.js
+          node tests/thermal.test.js
       - name: Install Chromium test environment
         run: |
           python -m pip install playwright
