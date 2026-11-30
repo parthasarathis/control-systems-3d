@@ -63,3 +63,6 @@ Implemented RC, RL and RLC series circuits with ideal proportional feedback, add
 
 ## Module 1.4 verification follow-up
 Corrected RK4 handling of the midpoint source disturbance (no premature endpoint forcing), MATLAB/Octave delayed-step export and quiz answer ordering. Independent closed-form comparison: 162 configurations, 97,362 sample assertions, maximum absolute error 1.986e-7 V. Browser and live deployment verification remain pending. Run `node tests/electrical.test.js`.
+
+## Module 1.4 browser verification preparation (30 November 2026)
+Re-ran 97,362 analytical comparisons (maximum error 1.986e-7 V). Corrected plot axis alignment, clarified finite-time response, and exposed saved electrical checkpoints on the homepage. Added electrical-specific Chromium checks for topology, feedback, disturbance, CSV, persistence and screenshots; added electrical regression to CI. CI execution and live deployment remain unconfirmed.
