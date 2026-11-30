@@ -9,8 +9,9 @@ An independent, free-to-access educational resource for control systems engineer
 - [Course home](https://parthasarathis.github.io/control-systems-3d/) — eight chapters, 40 planned modules, search, filters and local progress.
 - [1.1 DC motor speed and feedback](motor.html) · [mathematics](motor.html#math-lab)
 - [1.2 Water-level control](water-tank.html) · [mathematics](water-tank.html#math-lab)
+- [1.3 Temperature control](temperature.html) · [mathematics](temperature.html#math-lab)
 
-Two initial lessons are implemented; the other 38 are clearly marked planned. See the [complete course development blueprint](COURSE_PLAN.md) and [implementation notes](PLAN.md). Estimated full study time is 2,255 minutes (about 37.6 hours); this is a suggested study pathway, not a formal credit or certification scheme.
+Three initial lessons are implemented; the other 37 are clearly marked planned. See the [complete course development blueprint](COURSE_PLAN.md) and [implementation notes](PLAN.md). Estimated full study time is 2,255 minutes (about 37.6 hours); this is a suggested study pathway, not a formal credit or certification scheme.
 
 ## Run locally
 
