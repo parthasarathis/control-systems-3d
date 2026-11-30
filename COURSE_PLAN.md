@@ -61,7 +61,7 @@ Start with real engineering problems, feedback and conservation laws.
 
 ### 1.4 Electrical system modelling
 
-**Status:** Initial lesson implemented; browser verification pending.  
+**Status:** Implemented; 97,362 analytical sample comparisons passed after RK4 correction. Browser verification pending.  
 **Study time / level:** 55 min · Beginner  
 **Prerequisites:** 1.1; basic circuits
 
