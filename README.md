@@ -21,7 +21,7 @@ Serve this folder with `python3 -m http.server 8000` and visit `http://localhost
 
 ## Verification
 
-Run `node tests/math-lab.test.js` and `node tests/thermal.test.js` for numerical regression tests. Models use illustrative engineering parameters; they do not represent validated commercial hardware. The [Chromium verification run](https://github.com/parthasarathis/control-systems-3d/actions/runs/46367895194) and [Pages deployment](https://github.com/parthasarathis/control-systems-3d/actions/runs/46367895337) passed for the three-module release; screenshots are available in the workflow artifacts while retained. Direct live URL inspection, comprehensive accessibility testing and classroom evaluation remain pending.
+Run `node tests/math-lab.test.js` `node tests/thermal.test.js` and `node tests/electrical.test.js` for numerical regression tests. Models use illustrative engineering parameters; they do not represent validated commercial hardware. The [Chromium verification run](https://github.com/parthasarathis/control-systems-3d/actions/runs/46367895194) and [Pages deployment](https://github.com/parthasarathis/control-systems-3d/actions/runs/46367895337) passed for the three-module release; screenshots are available in the workflow artifacts while retained. Module 1.4 analytical regression passed; its browser verification remains pending. Direct live URL inspection, comprehensive accessibility testing and classroom evaluation remain pending.
 
 ## Contributing
 
