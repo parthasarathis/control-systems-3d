@@ -1,7 +1,7 @@
 # ControlLab 3D — complete course development blueprint
 
 ## Mission
-Free-to-access, independent learning in control systems engineering for learners worldwide. Original explanations and simulations; no affiliation or institution-specific examination scheme. English-first, plain-language teaching with SI units and explicit prerequisites. No login required. All 40 modules are planned; two implemented as initial prototypes. Planned modules are not available lessons.
+Free-to-access, independent learning in control systems engineering for learners worldwide. Original explanations and simulations; no affiliation or institution-specific examination scheme. English-first, plain-language teaching with SI units and explicit prerequisites. No login required. All 40 modules are planned; three implemented as initial prototypes. Planned modules are not available lessons.
 
 ## Instructional contract for every module
 1. Start with a realistic problem, a concrete learning outcome and a short prerequisite recap.
@@ -49,7 +49,7 @@ Start with real engineering problems, feedback and conservation laws.
 
 ### 1.3 Temperature control
 
-**Status:** Planned; not yet a working lesson.  
+**Status:** Initial lesson implemented; analytical and source checks passed, live browser/Pages verification pending.  
 **Study time / level:** 50 min · Beginner  
 **Prerequisites:** 1.1
 
