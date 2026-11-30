@@ -11,7 +11,9 @@ An independent, free-to-access educational resource for control systems engineer
 - [1.2 Water-level control](water-tank.html) · [mathematics](water-tank.html#math-lab)
 - [1.3 Temperature control](temperature.html) · [mathematics](temperature.html#math-lab)
 
-Three initial lessons are implemented; the other 37 are clearly marked planned. See the [complete course development blueprint](COURSE_PLAN.md) and [implementation notes](PLAN.md). Estimated full study time is 2,255 minutes (about 37.6 hours); this is a suggested study pathway, not a formal credit or certification scheme.
+- [1.4 Electrical system modelling](electrical.html) · [mathematics](electrical.html#math-lab)
+
+Four initial lessons are implemented; the other 36 are clearly marked planned. See the [complete course development blueprint](COURSE_PLAN.md) and [implementation notes](PLAN.md). Estimated full study time is 2,255 minutes (about 37.6 hours); this is a suggested study pathway, not a formal credit or certification scheme.
 
 ## Run locally
 
