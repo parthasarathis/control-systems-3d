@@ -50,7 +50,8 @@ window.CONTROLLAB_COURSE = [
         "lab": "Interactive circuit with animated charge/current, RC/RL/RLC selectable topology and component sliders.",
         "math": "KCL/KVL → capacitor/inductor constitutive laws → first/second-order ODEs → Laplace impedances and input/output transfer functions.",
         "assessment": "Derive RC output; predict RLC ringing and verify limiting cases.",
-        "url": "electrical.html"
+        "url": "electrical.html",
+        "verification": "Analytical regression passed; browser verification pending"
       },
       {
         "id": "1.5",
