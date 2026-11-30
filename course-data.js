@@ -39,7 +39,7 @@ window.CONTROLLAB_COURSE = [
         "lab": "3D heating chamber with adjustable heater power, ambient temperature, thermal mass and heat loss; compare open/P/PI.",
         "math": "Energy balance → Cth dT/dt = P − (T−Ta)/Rth → perturbation model → heater and ambient transfer functions.",
         "assessment": "Calculate thermal time constant, predict disturbance, identify actuator limits.",
-        "url": null
+        "url": "temperature.html"
       },
       {
         "id": "1.4",
