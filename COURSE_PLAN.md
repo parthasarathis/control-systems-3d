@@ -1,7 +1,7 @@
 # ControlLab 3D — complete course development blueprint
 
 ## Mission
-Free-to-access, independent learning in control systems engineering for learners worldwide. Original explanations and simulations; no affiliation or institution-specific examination scheme. English-first, plain-language teaching with SI units and explicit prerequisites. No login required. All 40 modules are planned; four implemented as initial prototypes. Planned modules are not available lessons.
+Free-to-access, independent learning in control systems engineering for learners worldwide. Original explanations and simulations; no affiliation or institution-specific examination scheme. English-first, plain-language teaching with SI units and explicit prerequisites. No login required. All 40 modules are planned; five implemented as initial prototypes. Planned modules are not available lessons.
 
 ## Instructional contract for every module
 1. Start with a realistic problem, a concrete learning outcome and a short prerequisite recap.
@@ -73,12 +73,12 @@ Start with real engineering problems, feedback and conservation laws.
 
 ### 1.5 Mechanical system modelling
 
-**Status:** Planned; not yet a working lesson.  
+**Status:** Implemented; independent analytical regression and source checks passed; browser/mobile/deployment verification pending.  
 **Study time / level:** 55 min · Beginner  
 **Prerequisites:** 1.1; Newton laws
 
 - **Story and objective:** A machine isolator must reduce vibration.
-- **Guided simulation:** 3D mass–spring–damper with force, mass, stiffness and damping sliders; rotational analogy.
+- **Guided simulation:** Animated accessible SVG mass–spring–damper with force, mass, stiffness and damping sliders; translational and rotational coordinate models, P feedback and harmonic probe. A planar sketch is used intentionally in place of WebGL.
 - **Mathematical path:** Free-body diagram → Newton law → m ẍ+c ẋ+kx=F → force-to-position/velocity transfer functions.
 - **Assessment and evidence:** Predict resonance and damping; derive static displacement.
 - **Development acceptance:** Provide a step-by-step narrative, a reproducible baseline, parameter and unit labels, at least one prediction/checkpoint before revealing an answer, a worked numerical example, and an independent comparison against the mathematical model. Provide a non-WebGL learning path and keyboard-accessible controls.
