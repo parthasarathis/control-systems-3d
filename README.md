@@ -13,7 +13,9 @@ An independent, free-to-access educational resource for control systems engineer
 
 - [1.4 Electrical system modelling](electrical.html) · [mathematics](electrical.html#math-lab)
 
-Four initial lessons are implemented; the other 36 are clearly marked planned. See the [complete course development blueprint](COURSE_PLAN.md) and [implementation notes](PLAN.md). Estimated full study time is 2,255 minutes (about 37.6 hours); this is a suggested study pathway, not a formal credit or certification scheme.
+- [1.5 Mechanical system modelling](mechanical.html) · [mathematics](mechanical.html#math-lab)
+
+Five initial lessons are implemented; the other 35 are clearly marked planned. See the [complete course development blueprint](COURSE_PLAN.md) and [implementation notes](PLAN.md). Estimated full study time is 2,255 minutes (about 37.6 hours); this is a suggested study pathway, not a formal credit or certification scheme.
 
 ## Run locally
 
@@ -21,7 +23,7 @@ Serve this folder with `python3 -m http.server 8000` and visit `http://localhost
 
 ## Verification
 
-Run `node tests/math-lab.test.js` `node tests/thermal.test.js` and `node tests/electrical.test.js` for numerical regression tests. Models use illustrative engineering parameters; they do not represent validated commercial hardware. The [Chromium verification run](https://github.com/parthasarathis/control-systems-3d/actions/runs/46367895194) and [Pages deployment](https://github.com/parthasarathis/control-systems-3d/actions/runs/46367895337) passed for the three-module release; screenshots are available in the workflow artifacts while retained. Module 1.4 analytical regression passed; electrical-specific Chromium checks and screenshot capture are now configured in CI; execution remains pending. Direct live URL inspection, comprehensive accessibility testing and classroom evaluation remain pending.
+Run `node tests/math-lab.test.js` `node tests/thermal.test.js` `node tests/electrical.test.js` and `node tests/mechanical.test.js` for numerical regression tests. Models use illustrative engineering parameters; they do not represent validated commercial hardware. The [Chromium verification run](https://github.com/parthasarathis/control-systems-3d/actions/runs/46367895194) and [Pages deployment](https://github.com/parthasarathis/control-systems-3d/actions/runs/46367895337) passed for the three-module release; screenshots are available in the workflow artifacts while retained. Module 1.4 analytical regression passed; electrical-specific Chromium checks and screenshot capture are now configured in CI; execution remains pending. Module 1.5 analytical regression passed (129,816 response-sample comparisons); browser, mobile, deployment and screenshot verification pending. Direct live URL inspection, comprehensive accessibility testing and classroom evaluation remain pending.
 
 ## Contributing
 
