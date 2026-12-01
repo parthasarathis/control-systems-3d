@@ -1,3 +1,4 @@
+/* Single source of truth for the global ControlLab 3D course roadmap. */
 window.CONTROLLAB_COURSE = [
   {
     "n": 1,
@@ -60,10 +61,11 @@ window.CONTROLLAB_COURSE = [
         "level": "Beginner",
         "prereq": "1.1; Newton laws",
         "story": "A machine isolator must reduce vibration.",
-        "lab": "3D mass–spring–damper with force, mass, stiffness and damping sliders; rotational analogy.",
+        "lab": "Animated accessible SVG mass–spring–damper, translational and torsional models, force/position feedback and harmonic response.",
         "math": "Free-body diagram → Newton law → m ẍ+c ẋ+kx=F → force-to-position/velocity transfer functions.",
         "assessment": "Predict resonance and damping; derive static displacement.",
-        "url": null
+        "url": "mechanical.html",
+        "verification": "Analytical regression and source checks passed; browser/mobile/deployment verification pending"
       },
       {
         "id": "1.6",
