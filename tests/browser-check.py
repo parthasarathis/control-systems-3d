@@ -40,6 +40,23 @@ with sync_playwright() as p:
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+2"),link+" desktop overflow"
         assert page.locator("#math-lab").count()==1,link+" missing math lab"
         slug=Path(link).stem
+        # Published lessons new to the standard must have a working guide, not just an anchor list.
+        # The three original master lessons have their own maintained guide implementations.
+        if slug not in ("motor","water-tank","temperature"):
+            assert page.locator("#steps button").count()>=5,link+" missing guided stages"
+            assert page.locator("#next").count()==1,link+" missing Complete & Continue"
+            assert page.locator("#response, #results").count()>=1,link+" missing a separate response/results panel"
+        if slug in ("electrical","mechanical","electromechanical","analogies"):
+            assert page.locator("#steps button").count()==10
+            assert page.locator("#response #plot").count()==1
+            assert page.locator("#prev").is_disabled()
+            page.locator("#next").click()
+            page.reload(wait_until="domcontentloaded")
+            assert page.locator("#progressText").inner_text()=="1 / 10 stages completed"
+            assert page.locator("#stageMeta").inner_text()=="Stage 2 / 10"
+            page.locator("#prev").click()
+            page.locator("#learn").scroll_into_view_if_needed()
+            page.screenshot(path=str(OUT/(slug+"-guided-format.png")),full_page=False,animations="disabled")
         if slug=="temperature":
             assert page.locator("#title").inner_text()=="The oven problem"
             assert page.locator("#steps button").count()==10

@@ -17,7 +17,7 @@ Copy the guided shell markup from `laplace.html` (course header, `.guided-layout
 
 ## Verification before calling a lesson complete
 
-- Confirm sensible progression and saved progress after reload.
+- Confirm sensible progression and saved progress after reload. The shared guide uses `#steps`, `#prev`, `#next`, `#progressText`, and `#stageMeta`. Use `#response` or `#results` for the standalone response/results panel, and `#math-lab` for the mathematics workshop.
 - Exercise a representative control and compare its output with a worked answer, not just a successful page load.
 - Check desktop and narrow mobile layouts, Math anchor, and any evidence export.
 - Retain screenshots in the course verification workflow. Check the successful Pages deployment for the relevant commit.
