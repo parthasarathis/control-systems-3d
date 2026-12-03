@@ -103,7 +103,8 @@ window.CONTROLLAB_COURSE = [
         "lab": "Choose motor, tank or heater; set tracking, disturbance and actuator constraints; build an evidence-based design report.",
         "math": "Requirements → model → operating point → controller → validation; distinguish simulation and physical validation.",
         "assessment": "Submit model, predicted response, measured simulated response, limits and conclusion.",
-        "url": null
+        "url": "challenge.html",
+        "verification": "Analytical worked example checked; browser verification pending"
       }
     ]
   },
