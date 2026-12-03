@@ -94,3 +94,7 @@ Layout upgrade committed at 334cbec6e73ae42b7de430144c3e56d18863df9e. Shared les
 
 ## Standardization 1.5 — 3 December 2026
 Lesson commit c865a3cb06762efd1d9be5a9771bab899ba82da3. Shared stylesheet, learning pathway, responsive workspace, next navigation, cursor-driven Three.js carriage and rotary inertia, retained SVG. Original inline simulation unchanged; unique IDs and local anchors checked. Independent default arithmetic: wn=10, zeta=0.2, open equilibrium=0.1 m, closed equilibrium=0.028571 m. New module runtime/CDN and full regression not executed. Next standardization: 1.6.
+
+
+## Standardization 1.6 — 3 December 2026
+Lesson commit a267ac2e0c40890e652b9a78720335dcdc2e890d. Shared stylesheet, responsive workspace, navigation, learning pathway, cursor-driven Three.js servo with retained SVG fallback. Original simulation script byte-identical; unique IDs and internal anchors checked. Default J=0.003, B=0.0024, critical gain=74.592, offset=0.02 rad independently checked. New 3D runtime and full regression not executed; no browser or deployment inspection. Next standardization: 1.7.
