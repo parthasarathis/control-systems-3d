@@ -78,3 +78,7 @@ Implemented `mechanical.html`, `mechanical.js`, `tests/mechanical.test.js`. Anim
 
 ## 1.6 Electromechanical coupling
 Implemented electromechanical.html: animated symbolic mechanism, RK4, KaTeX with text fallback, open/closed loop, six persistent checkpoints, CSV and MATLAB/Octave export. Default analytical checks: J=0.003, B=0.0024, critical Kp=74.592, loaded offset=0.02 rad. Browser and full numerical regression not executed. Next 1.7.
+
+
+## Module 1.7 — Analogies across physical domains
+Implemented analogies.html and analogies.js with first/second-order normalized comparisons, symbolic SVG playback, KaTeX, impedance/mobility mapping, worked examples, six persistent checkpoints, CSV and MATLAB/Octave export. Independent RK4 comparison of analytical formula across 15 second-order configurations and 1515 samples: maximum absolute error 1.09e-11. Browser and deployment verification not performed. Next: 1.8.
