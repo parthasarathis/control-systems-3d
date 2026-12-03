@@ -1,7 +1,7 @@
 # ControlLab 3D — complete course development blueprint
 
 ## Mission
-Free-to-access, independent learning in control systems engineering for learners worldwide. Original explanations and simulations; no affiliation or institution-specific examination scheme. English-first, plain-language teaching with SI units and explicit prerequisites. No login required. All 40 modules are planned; seven implemented as initial prototypes. Planned modules are not available lessons.
+Free-to-access, independent learning in control systems engineering for learners worldwide. Original explanations and simulations; no affiliation or institution-specific examination scheme. English-first, plain-language teaching with SI units and explicit prerequisites. No login required. All 40 modules are planned; eight implemented as initial prototypes. Planned modules are not available lessons.
 
 ## Instructional contract for every module
 1. Start with a realistic problem, a concrete learning outcome and a short prerequisite recap.
@@ -112,6 +112,8 @@ Implemented: [interactive servo laboratory](electromechanical.html). Analytical 
 Lesson: [Analogies across physical domains](analogies.html). Analytical comparison passed; owner browser verification pending.
 
 ### 1.8 Control design workflow and chapter challenge
+
+Lesson: [Control design workflow](challenge.html). Implemented; owner browser verification pending.
 
 **Status:** Planned; not yet a working lesson.  
 **Study time / level:** 50 min · Intermediate  
