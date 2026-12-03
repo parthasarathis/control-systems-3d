@@ -90,3 +90,7 @@ Implemented challenge.html and challenge.js: local first-order motor/tank/heater
 
 ## Standardization 1.4 — 3 December 2026
 Layout upgrade committed at 334cbec6e73ae42b7de430144c3e56d18863df9e. Shared lesson-standard.css, responsive learning pathway and workspace, selectable Three.js component board with output indicator and retained accessible SVG schematic. Original simulation, equations, checkpoints and exports unchanged. Static unique-ID and anchor checks passed; worked example independently recalculated (3.160603 V, closed final 3.333333 V, time constant 0.003333 s, damping 0.25/1.5). New Three.js runtime and CDN loading untested; no browser or deployment inspection. Next standardization: 1.5.
+
+
+## Standardization 1.5 — 3 December 2026
+Lesson commit c865a3cb06762efd1d9be5a9771bab899ba82da3. Shared stylesheet, learning pathway, responsive workspace, next navigation, cursor-driven Three.js carriage and rotary inertia, retained SVG. Original inline simulation unchanged; unique IDs and local anchors checked. Independent default arithmetic: wn=10, zeta=0.2, open equilibrium=0.1 m, closed equilibrium=0.028571 m. New module runtime/CDN and full regression not executed. Next standardization: 1.6.
