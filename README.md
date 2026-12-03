@@ -15,7 +15,7 @@ An independent, free-to-access educational resource for control systems engineer
 
 - [1.5 Mechanical system modelling](mechanical.html) · [mathematics](mechanical.html#math-lab)
 
-Five initial lessons are implemented; the other 35 are clearly marked planned. See the [complete course development blueprint](COURSE_PLAN.md) and [implementation notes](PLAN.md). Estimated full study time is 2,255 minutes (about 37.6 hours); this is a suggested study pathway, not a formal credit or certification scheme.
+Six initial lessons are implemented; the other 34 are clearly marked planned. See the [complete course development blueprint](COURSE_PLAN.md) and [implementation notes](PLAN.md). Estimated full study time is 2,255 minutes (about 37.6 hours); this is a suggested study pathway, not a formal credit or certification scheme.
 
 ## Run locally
 
@@ -32,3 +32,5 @@ Use GitHub issues to suggest topics, report mathematical errors and propose impr
 ## Further reading
 
 Norman S. Nise, *Control Systems Engineering*; Katsuhiko Ogata, *Modern Control Engineering*; Benjamin C. Kuo and Farid Golnaraghi, *Automatic Control Systems*. Independent examples and derivations are provided.
+
+- [1.6 Electromechanical coupling](electromechanical.html): geared servo, position feedback and disturbance rejection.
