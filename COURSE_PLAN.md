@@ -1,7 +1,7 @@
 # ControlLab 3D — complete course development blueprint
 
 ## Mission
-Free-to-access, independent learning in control systems engineering for learners worldwide. Original explanations and simulations; no affiliation or institution-specific examination scheme. English-first, plain-language teaching with SI units and explicit prerequisites. No login required. All 40 modules are planned; six implemented as initial prototypes. Planned modules are not available lessons.
+Free-to-access, independent learning in control systems engineering for learners worldwide. Original explanations and simulations; no affiliation or institution-specific examination scheme. English-first, plain-language teaching with SI units and explicit prerequisites. No login required. All 40 modules are planned; seven implemented as initial prototypes. Planned modules are not available lessons.
 
 ## Instructional contract for every module
 1. Start with a realistic problem, a concrete learning outcome and a short prerequisite recap.
@@ -99,7 +99,7 @@ Implemented: [interactive servo laboratory](electromechanical.html). Analytical 
 
 ### 1.7 Analogies across physical domains
 
-**Status:** Planned; not yet a working lesson.  
+**Status:** Implemented; not yet a working lesson.  
 **Study time / level:** 45 min · Intermediate  
 **Prerequisites:** 1.2–1.6
 
@@ -108,6 +108,8 @@ Implemented: [interactive servo laboratory](electromechanical.html). Analytical 
 - **Mathematical path:** Force-voltage and force-current analogies; thermal/hydraulic storage and resistance; dimensionless first/second-order forms.
 - **Assessment and evidence:** Match components and derive equivalent models without mixing analogy conventions.
 - **Development acceptance:** Provide a step-by-step narrative, a reproducible baseline, parameter and unit labels, at least one prediction/checkpoint before revealing an answer, a worked numerical example, and an independent comparison against the mathematical model. Provide a non-WebGL learning path and keyboard-accessible controls.
+
+Lesson: [Analogies across physical domains](analogies.html). Analytical comparison passed; owner browser verification pending.
 
 ### 1.8 Control design workflow and chapter challenge
 
