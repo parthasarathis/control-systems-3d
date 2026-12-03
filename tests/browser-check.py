@@ -79,6 +79,7 @@ with sync_playwright() as p:
             assert download.value.suggested_filename=="laplace-sine.csv"
             assert Path(download.value.path()).read_text().startswith("time_s,signal_amplitude")
             page.locator("#mode").select_option("rc")
+            page.locator("#initial").fill("0.5")
             page.locator("#plot").scroll_into_view_if_needed()
             page.screenshot(path=str(OUT/"laplace-experiment.png"),full_page=False,animations="disabled")
         elif slug=="electrical":

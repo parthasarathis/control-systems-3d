@@ -32,7 +32,7 @@ if (typeof document !== 'undefined') {
   const path=i=>rows.map(r=>x(r[0]).toFixed(1)+','+y(r[i]).toFixed(1)).join(' ');
   const tickY=[-1,0,1,2].map(q=>'<line x1="58" x2="616" y1="'+y(q)+'" y2="'+y(q)+'" stroke="#29435e"/><text x="22" y="'+(y(q)+5)+'">'+q+'</text>').join('');
   const tickX=[0,3,6,9,12].map(q=>'<text text-anchor="middle" x="'+x(q)+'" y="284">'+q+'</text>').join('');
-  get('plot').innerHTML='<g fill="#c1d4e8" font-size="15" font-family="system-ui">'+tickY+tickX+'<text x="60" y="20">'+(rc?'Voltage (V)':'Amplitude')+'</text><text x="455" y="284">t (s)</text></g>'+
+  get('plot').innerHTML='<g fill="#c1d4e8" font-size="15" font-family="system-ui">'+tickY+tickX+'<text x="60" y="20">'+(rc?'Voltage (V)':'Amplitude')+'</text><text text-anchor="middle" x="337" y="299">Time (s)</text></g>'+
    (rc?'<polyline points="'+path(2)+'" fill="none" stroke="#ffcb77" stroke-width="2" stroke-dasharray="7 5"/>':'')+
    '<polyline points="'+path(1)+'" fill="none" stroke="#6de5d0" stroke-width="3"/><line x1="'+x(t)+'" x2="'+x(t)+'" y1="30" y2="262" stroke="#eaf5ff" stroke-dasharray="5 5"/><circle cx="'+x(t)+'" cy="'+y(v)+'" r="5" fill="#eaf5ff"/>';
   if(rc){const bar=get('bar'), signed=v*47;bar.setAttribute('x',512+Math.min(0,signed));bar.setAttribute('width',Math.abs(signed));get('meter').textContent=v.toFixed(3)+' V at cursor';}

@@ -43,11 +43,11 @@ details{padding:.55rem 0;border-top:1px solid var(--line)}footer{padding:1rem 0 
 <label for="cursor">Time cursor (s)</label><input id="cursor" type="range" min="0" max="12" step=".02" value="1"><span id="tvalue">1.00 s</span>
 <p><button type="button" id="export">Export samples as CSV</button></p>
 </div><div>
-<svg id="plot" viewBox="0 0 640 300" role="img" aria-label="Response against time with a movable time cursor"></svg>
+<svg id="plot" viewBox="0 0 640 312" role="img" aria-label="Response against time with a movable time cursor"></svg>
 <p class="key" id="legend">Solid: actual response. Dashed: response from zero initial state. Horizontal axis: time in seconds.</p>
 <svg id="circuit" viewBox="0 0 640 122" role="img" aria-label="RC low-pass circuit and capacitor voltage level">
-<g fill="none" stroke="#c1d4e8" stroke-width="3"><path d="M75 35 H150 l10 -10 l12 20 l12 -20 l12 20 l12 -20 l12 10 H300 V58 M280 58 H320 M280 70 H320 M300 70 V104 H75 V35"/></g>
-<g fill="#c1d4e8" font-family="system-ui" font-size="17"><text x="85" y="24">1 V step</text><text x="164" y="18">R</text><text x="326" y="70">C</text><text x="454" y="30">Capacitor voltage</text></g>
+<g fill="none" stroke="#c1d4e8" stroke-width="3"><path d="M75 35 H150 l10 -10 l12 20 l12 -20 l12 20 l12 -20 l12 10 H300 V58 M280 58 H320 M280 70 H320 M300 70 V104 H75 V84 M75 56 V35"/><circle cx="75" cy="70" r="14"/></g>
+<g fill="#c1d4e8" font-family="system-ui" font-size="17"><text x="85" y="24">1 V step</text><text x="71" y="67" font-size="12">+</text><text x="72" y="80" font-size="12">−</text><text x="164" y="18">R</text><text x="326" y="70">C</text><text x="454" y="30">Capacitor voltage</text></g>
 <rect x="464" y="51" width="144" height="24" fill="#172d47" stroke="#6c849b" rx="4"/><rect id="bar" x="512" y="52" width="0" height="22" fill="#6de5d0" rx="3"/>
 <text id="meter" x="464" y="105" fill="#f2f7ff" font-size="17" font-family="system-ui"></text></svg>
 <output id="reading" aria-live="polite">Enable JavaScript for interactive readings. The equations and worked examples remain available below.</output>
