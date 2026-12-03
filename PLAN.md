@@ -74,3 +74,7 @@ Implemented `mechanical.html`, `mechanical.js`, `tests/mechanical.test.js`. Anim
 - 1.1–1.3: prior CI local Chromium and deployment passed for three-module release; direct live rendering remains unverified.
 - 1.4 Electrical: 97,362 fresh independent numerical comparisons passed; Chromium execution, mobile rendering, deployment and screenshot evidence outstanding.
 - 1.5 Mechanical: independent numerical and source checks passed; browser interaction, mobile layout, live deployment and screenshot evidence outstanding. Retry separately; missing external connectivity alone does not block next module. Do not mark pending checks as passed.
+
+
+## 1.6 Electromechanical coupling
+Implemented electromechanical.html: animated symbolic mechanism, RK4, KaTeX with text fallback, open/closed loop, six persistent checkpoints, CSV and MATLAB/Octave export. Default analytical checks: J=0.003, B=0.0024, critical Kp=74.592, loaded offset=0.02 rad. Browser and full numerical regression not executed. Next 1.7.
