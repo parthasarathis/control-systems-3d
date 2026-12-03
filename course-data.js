@@ -77,7 +77,8 @@ window.CONTROLLAB_COURSE = [
         "lab": "Motor, gear train and rotary load; compare gear ratios and reflected inertia.",
         "math": "Electrical/mechanical energy conversion, torque and back EMF → coupled equations → reflected load → speed and position transfer functions.",
         "assessment": "Calculate reflected inertia; explain position integrator and gearing.",
-        "url": null
+        "url": "electromechanical.html",
+        "verification": "Analytical default checks passed; owner browser verification pending"
       },
       {
         "id": "1.7",
