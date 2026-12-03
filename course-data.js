@@ -90,7 +90,8 @@ window.CONTROLLAB_COURSE = [
         "lab": "Side-by-side energy storage and dissipation; match model coefficients and compare normalized responses.",
         "math": "Force-voltage and force-current analogies; thermal/hydraulic storage and resistance; dimensionless first/second-order forms.",
         "assessment": "Match components and derive equivalent models without mixing analogy conventions.",
-        "url": null
+        "url": "analogies.html",
+        "verification": "Analytical response compared against independent RK4; owner browser verification pending"
       },
       {
         "id": "1.8",
