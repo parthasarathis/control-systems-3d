@@ -82,3 +82,7 @@ Implemented electromechanical.html: animated symbolic mechanism, RK4, KaTeX with
 
 ## Module 1.7 — Analogies across physical domains
 Implemented analogies.html and analogies.js with first/second-order normalized comparisons, symbolic SVG playback, KaTeX, impedance/mobility mapping, worked examples, six persistent checkpoints, CSV and MATLAB/Octave export. Independent RK4 comparison of analytical formula across 15 second-order configurations and 1515 samples: maximum absolute error 1.09e-11. Browser and deployment verification not performed. Next: 1.8.
+
+
+## 1.8 Control design workflow and chapter challenge
+Implemented challenge.html and challenge.js: local first-order motor/tank/heater models, open/P/PI, conditional integration, midpoint solver, tracking and disturbance metrics, CSV/MATLAB plot export, JSON report and six checkpoints. Analytical worked example checked; browser and numerical regression pending. Next: 2.1 Laplace transform and transfer functions.
