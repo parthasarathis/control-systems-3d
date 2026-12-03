@@ -53,7 +53,7 @@ with sync_playwright() as p:
             page.locator("#next").click()
             page.reload(wait_until="domcontentloaded")
             assert page.locator("#progressText").inner_text()=="1 / 10 stages completed"
-            assert page.locator("#stageMeta").inner_text()=="Stage 2 / 10"
+            assert page.locator("#stageMeta").text_content()=="Stage 2 / 10"
             page.locator("#prev").click()
             page.locator("#learn").scroll_into_view_if_needed()
             page.screenshot(path=str(OUT/(slug+"-guided-format.png")),full_page=False,animations="disabled")
