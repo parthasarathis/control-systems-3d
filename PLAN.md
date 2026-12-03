@@ -86,3 +86,7 @@ Implemented analogies.html and analogies.js with first/second-order normalized c
 
 ## 1.8 Control design workflow and chapter challenge
 Implemented challenge.html and challenge.js: local first-order motor/tank/heater models, open/P/PI, conditional integration, midpoint solver, tracking and disturbance metrics, CSV/MATLAB plot export, JSON report and six checkpoints. Analytical worked example checked; browser and numerical regression pending. Next: 2.1 Laplace transform and transfer functions.
+
+
+## Standardization 1.4 — 3 December 2026
+Layout upgrade committed at 334cbec6e73ae42b7de430144c3e56d18863df9e. Shared lesson-standard.css, responsive learning pathway and workspace, selectable Three.js component board with output indicator and retained accessible SVG schematic. Original simulation, equations, checkpoints and exports unchanged. Static unique-ID and anchor checks passed; worked example independently recalculated (3.160603 V, closed final 3.333333 V, time constant 0.003333 s, damping 0.25/1.5). New Three.js runtime and CDN loading untested; no browser or deployment inspection. Next standardization: 1.5.
