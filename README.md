@@ -15,7 +15,7 @@ An independent, free-to-access educational resource for control systems engineer
 
 - [1.5 Mechanical system modelling](mechanical.html) · [mathematics](mechanical.html#math-lab)
 
-Six initial lessons are implemented; the other 34 are clearly marked planned. See the [complete course development blueprint](COURSE_PLAN.md) and [implementation notes](PLAN.md). Estimated full study time is 2,255 minutes (about 37.6 hours); this is a suggested study pathway, not a formal credit or certification scheme.
+Seven initial lessons are implemented; the other 33 are clearly marked planned. See the [complete course development blueprint](COURSE_PLAN.md) and [implementation notes](PLAN.md). Estimated full study time is 2,255 minutes (about 37.6 hours); this is a suggested study pathway, not a formal credit or certification scheme.
 
 ## Run locally
 
