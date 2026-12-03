@@ -67,6 +67,44 @@ with sync_playwright() as p:
             page.screenshot(path=str(OUT/"temperature-experiment.png"),full_page=True,animations="disabled")
             page.locator("#math-lab").scroll_into_view_if_needed()
             page.screenshot(path=str(OUT/"temperature-math.png"),full_page=False,animations="disabled")
+        elif slug=="challenge":
+            assert page.locator("#steps button").count()==10
+            assert page.locator("#prev").is_disabled()
+            page.locator("#next").click()
+            assert page.locator("#progressText").inner_text()=="1 / 10 stages completed"
+            page.reload(wait_until="domcontentloaded")
+            assert page.locator("#stageTitle").inner_text()=="Identify the plant"
+            assert page.locator("#progressText").inner_text()=="1 / 10 stages completed"
+            page.locator("#steps button").first.click()
+            page.locator("#learn").scroll_into_view_if_needed()
+            page.screenshot(path=str(OUT/"challenge-guided-format.png"),full_page=False,animations="disabled")
+            page.locator("#scrub").fill("400")
+            assert abs(float(page.locator("#openReading").inner_text().split()[0])-4)<.02
+            assert abs(float(page.locator("#selectedReading").inner_text().split()[0])-5)<.02
+            page.locator("#response").scroll_into_view_if_needed()
+            page.screenshot(path=str(OUT/"challenge-response.png"),full_page=False,animations="disabled")
+            page.locator("#mode").select_option("P")
+            assert page.locator("#ki").is_disabled()
+            page.locator("#scrub").fill("400")
+            assert abs(float(page.locator("#selectedReading").inner_text().split()[0])-2)<.02
+            page.locator("#plant").select_option("tank")
+            assert page.locator("#openReading").inner_text().endswith(" m")
+            page.locator("#plant").select_option("heater")
+            assert page.locator("#selectedReading").inner_text().endswith(" K")
+            page.locator("#reset").click()
+            assert page.locator("#plant").input_value()=="motor"
+            assert page.locator("#mode").input_value()=="PI"
+            assert page.locator("#scrub").input_value()=="0"
+            page.locator("#play").click()
+            page.wait_for_function("Number(document.querySelector('#scrub').value)>3")
+            page.locator("#pause").click()
+            stopped=page.locator("#scrub").input_value()
+            page.wait_for_timeout(200)
+            assert page.locator("#scrub").input_value()==stopped
+            with page.expect_download() as download:
+                page.locator("#csv").click()
+            assert download.value.suggested_filename=="challenge.csv"
+            assert Path(download.value.path()).read_text().startswith("time,output,input,reference,disturbance")
         elif slug=="laplace":
             assert "0.816 V actual" in page.locator("#reading").inner_text()
             page.locator("#initial").fill("0")
@@ -119,6 +157,9 @@ with sync_playwright() as p:
         mp.wait_for_timeout(1000)
         assert mp.evaluate("document.documentElement.scrollWidth <= innerWidth+2"),link+" mobile overflow"
         mp.screenshot(path=str(OUT/(slug+"-mobile.png")),full_page=False,animations="disabled")
+        if slug=="challenge":
+            mp.locator("#experiment").scroll_into_view_if_needed()
+            mp.screenshot(path=str(OUT/"challenge-experiment-mobile.png"),full_page=False,animations="disabled")
         mobile.close()
     desktop.close()
     browser.close()

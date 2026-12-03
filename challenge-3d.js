@@ -20,7 +20,7 @@ try {
  box(heater,2.8,.15,2,steel,0,.08,0);box(heater,2.8,2,2,glass,0,1,0);
  const hot=mat(0xffae73,{emissive:0xff5500,emissiveIntensity:0});for(let i=0;i<5;i++)box(heater,2.3,.12,.12,hot,0,.25,-.7+i*.35);
  const chamber=box(heater,2.3,1.4,1.5,mat(0xffae73,{transparent:true,opacity:.1,depthWrite:false}),0,1,0);
- host.hidden=false;note.textContent='Illustrative physical view: motor angle integrates speed deviation; tank height and chamber tint show normalized output deviation, not absolute level or temperature. SVG and numeric readouts remain below.';
+ host.hidden=false;note.textContent='Illustrative physical view: motor angle integrates speed deviation; tank height and chamber tint show normalized output deviation, not absolute level or temperature. The numeric readouts below compare the selected run with the baseline.';
  let lastT=0,lastPlant='',lastY=0,angle=0;
  function render(){const plant=document.getElementById('plant').value, r=Number(document.getElementById('r').value), live=document.getElementById('live').textContent.match(/([\d.]+) s \| output (-?[\d.]+) \| input (-?[\d.]+)/);if(!live)return;
  const t=+live[1],y=+live[2],u=+live[3],q=Math.max(-1,Math.min(1,y/r));motor.visible=plant==='motor';tank.visible=plant==='tank';heater.visible=plant==='heater';
