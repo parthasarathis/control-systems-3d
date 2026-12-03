@@ -98,3 +98,7 @@ Lesson commit c865a3cb06762efd1d9be5a9771bab899ba82da3. Shared stylesheet, learn
 
 ## Standardization 1.6 — 3 December 2026
 Lesson commit a267ac2e0c40890e652b9a78720335dcdc2e890d. Shared stylesheet, responsive workspace, navigation, learning pathway, cursor-driven Three.js servo with retained SVG fallback. Original simulation script byte-identical; unique IDs and internal anchors checked. Default J=0.003, B=0.0024, critical gain=74.592, offset=0.02 rad independently checked. New 3D runtime and full regression not executed; no browser or deployment inspection. Next standardization: 1.7.
+
+
+## Standardization 1.7 — 3 December 2026
+Lesson commit 58ed50e3eea850a80797f0db7af0030f06cbdee7. Shared stylesheet, responsive learning pathway, full navigation, optional Three.js stations driven by existing normalized readouts; SVG retained. Thermal and hydraulic stations hidden in second-order mode. Original simulation blob unchanged. Unique IDs and local anchors checked; independently recalculated tau=2 s, y(tau)=0.63212056, peak=1.813799 s, overshoot=16.303%. New JS runtime, full regression and CDN loading not tested; no browser or deployment inspection. Next standardization: 1.8.
