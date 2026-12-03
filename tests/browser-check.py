@@ -67,6 +67,20 @@ with sync_playwright() as p:
             page.screenshot(path=str(OUT/"temperature-experiment.png"),full_page=True,animations="disabled")
             page.locator("#math-lab").scroll_into_view_if_needed()
             page.screenshot(path=str(OUT/"temperature-math.png"),full_page=False,animations="disabled")
+        elif slug=="laplace":
+            assert "0.816 V actual" in page.locator("#reading").inner_text()
+            page.locator("#initial").fill("0")
+            assert "0.632 V actual" in page.locator("#reading").inner_text()
+            page.locator("#mode").select_option("sine")
+            assert "s²" in page.locator("#pair").inner_text()
+            assert page.locator("#rc-only").is_hidden()
+            with page.expect_download() as download:
+                page.locator("#export").click()
+            assert download.value.suggested_filename=="laplace-sine.csv"
+            assert Path(download.value.path()).read_text().startswith("time_s,signal_amplitude")
+            page.locator("#mode").select_option("rc")
+            page.locator("#plot").scroll_into_view_if_needed()
+            page.screenshot(path=str(OUT/"laplace-experiment.png"),full_page=False,animations="disabled")
         elif slug=="electrical":
             assert page.locator("#result").inner_text().startswith("Final sampled voltage:")
             for kind in ("RC","RL","RLC"):

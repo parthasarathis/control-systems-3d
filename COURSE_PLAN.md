@@ -131,7 +131,7 @@ Turn models into interconnected blocks and signal-flow graphs.
 
 ### 2.1 Laplace transform and transfer functions
 
-**Status:** Planned; not yet a working lesson.  
+**Status:** Implemented; [open the interactive Laplace lab](laplace.html).
 **Study time / level:** 55 min · Beginner  
 **Prerequisites:** 1.4–1.6
 

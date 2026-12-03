@@ -123,7 +123,8 @@ window.CONTROLLAB_COURSE = [
         "lab": "Time-domain exponential/sinusoid visualiser; transform pair explorer; choose initial conditions.",
         "math": "Laplace definition, derivative rules, linearity, poles/zeros, properness and zero-state transfer definition.",
         "assessment": "Transform a first-order ODE and explain the effect of nonzero initial conditions.",
-        "url": null
+        "url": "laplace.html",
+        "verification": "RC numerical integration and transform-pair checks passed; see GitHub Actions for browser verification"
       },
       {
         "id": "2.2",
