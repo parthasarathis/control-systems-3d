@@ -106,6 +106,13 @@ with sync_playwright() as p:
             assert download.value.suggested_filename=="challenge.csv"
             assert Path(download.value.path()).read_text().startswith("time,output,input,reference,disturbance")
         elif slug=="laplace":
+            assert page.locator("#steps button").count()==10
+            page.locator("#next").click()
+            page.reload(wait_until="domcontentloaded")
+            assert page.locator("#progressText").inner_text()=="1 / 10 stages completed"
+            assert page.locator("#stageTitle").inner_text()=="Predict the charged response"
+            page.locator("#learn").scroll_into_view_if_needed()
+            page.screenshot(path=str(OUT/"laplace-guided.png"), full_page=False, animations="disabled")
             assert "0.816 V actual" in page.locator("#reading").inner_text()
             page.locator("#initial").fill("0")
             assert "0.632 V actual" in page.locator("#reading").inner_text()

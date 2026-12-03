@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>2.1 Laplace Transform and Transfer Functions | ControlLab 3D</title>
-<link rel="stylesheet" href="lesson-standard.css">
+<link rel="stylesheet" href="guided-lesson.css">
 <style>
 :root{color-scheme:dark;--bg:#071320;--card:#102238;--line:#29435e;--muted:#c1d4e8;--accent:#6de5d0}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f2f7ff;font:1rem/1.65 system-ui,sans-serif}
@@ -17,44 +17,32 @@ output,.formula{display:block;padding:.6rem .85rem;margin:.6rem 0;background:#0a
 svg{width:100%;height:auto;display:block;background:#0a192b;border-radius:12px}.key{font-size:.92rem;color:var(--muted)}
 details{padding:.55rem 0;border-top:1px solid var(--line)}footer{padding:1rem 0 2.5rem}
 @media(max-width:720px){.lab{grid-template-columns:1fr}.top{font-size:.92rem}}
-</style>
-<script defer src="laplace.js"></script>
+.top{justify-content:flex-start}.hero{padding-top:1.8rem}.hero .tag{font-size:.78rem}.hero h1{font-size:clamp(2rem,5vw,3.3rem)}.controls{display:grid;grid-template-columns:minmax(0,1fr)}.guided-workspace svg{margin-top:.7rem}</style>
+<script defer src="laplace.js"></script><script defer src="guided-lesson.js"></script>
 </head>
 <body>
-<nav class="top" aria-label="Course navigation"><a href="index.html">ControlLab 3D · Course home</a><a href="challenge.html">← 1.8 Chapter challenge</a></nav>
-<main>
-<header class="hero">
-<div class="tag">CHAPTER 2 · LESSON 2.1 · 55 MIN</div>
-<h1>Laplace transform and transfer functions</h1>
-<p>A sensor circuit is switched on, but its capacitor already holds a charge. Which part of the response belongs to the input, and which part belongs to the circuit’s initial state?</p>
-</header>
-<section class="card path" aria-labelledby="path-title"><h2 id="path-title">Your learning path</h2><ul>
-<li><a href="#predict">1. Predict</a></li><li><a href="#lab">2. Experiment</a></li><li><a href="#math-lab">3. Derive</a></li><li><a href="#worked">4. Work an example</a></li><li><a href="#check">5. Check your understanding</a></li>
-</ul></section>
+<header class="guided-header top"><strong><a href="./index.html">ControlLab 3D</a></strong><nav aria-label="Course navigation"><a href="./index.html#curriculum">← All topics</a><a href="./challenge.html">1.8 Chapter challenge</a><a href="./laplace.html" aria-current="page">2.1 Laplace</a><a href="./index.html#chapter-2">Chapter 2 topics →</a><a href="#math-lab">Mathematics</a></nav><small>CHAPTER 2 · MODULE 2.1</small></header>
+<main data-guided-lesson="2.1"><header class="hero"><p class="tag">GUIDED VIRTUAL LABORATORY / SELF-PACED</p><h1>Laplace transform and transfer functions</h1><p>RC response and initial conditions · 55 minutes · Builds on Modules 1.4–1.6</p></header>
+<div class="guided-layout"><aside class="guided-path card" aria-labelledby="path-title"><h2 id="path-title">Your learning path</h2><small id="progressText">0 / 10 stages completed</small><div class="guided-progress" id="stageProgress" role="progressbar" aria-label="Lesson progress" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0"><i id="progressBar"></i></div><p><a href="#math-lab">Mathematical derivation &amp; transfer functions ↓</a></p><nav id="steps" class="steps" aria-label="Lesson stages"></nav><details><summary>Learning outcomes</summary><p>Transform an ODE, separate the zero-state and zero-input responses, and explain what a stable pole means.</p></details></aside>
+<div class="guided-workspace"><section class="card" id="learn" aria-labelledby="stageTitle"><p id="stageMeta" class="tag">Stage 1 / 10</p><h2 id="stageTitle">Start with the circuit</h2><p id="story">A sensor circuit powers on with a precharged capacitor.</p><p class="guided-task" id="task">Predict the starting voltage before running the experiment.</p><details id="stageReveal"><summary>Check your prediction</summary><p id="stageAnswer">Capacitor voltage is continuous for the finite input step.</p></details><p><a id="stageJump" href="#lab">Open this part of the lesson ↓</a></p><div class="guided-buttons"><button id="prev" type="button">← Previous</button><button id="next" class="primary" type="button">Complete &amp; continue →</button></div></section>
 <section class="card" id="predict"><h2>1. Predict before experimenting</h2>
 <p>You apply a 1 V step to an RC low-pass circuit. Predict what happens if the capacitor already has 0.5 V across it. Does the response start at 0 V? Does the final voltage change? Does the transfer function change?</p>
 <details><summary>Reveal a prediction to test</summary><p>The trajectory starts at 0.5 V, not zero, but still approaches 1 V. The transfer function describes how the circuit responds to an input from zero initial state, so the stored charge does not change it.</p></details></section>
-<section class="card" id="lab"><h2>2. Interactive Laplace lab</h2>
+<section class="card" id="lab"><p class="tag">INTERACTIVE EXPERIMENT</p><h2>Same circuit. Two initial conditions.</h2>
 <p>Switch between a first-order RC response and standard Laplace pairs. In RC mode, the voltage bar beside the circuit represents the instantaneous capacitor voltage at your time cursor.</p>
-<div class="lab"><div class="controls">
-<label for="mode">Experiment</label><select id="mode"><option value="rc">RC low-pass step response</option><option value="decay">Exponential decay</option><option value="sine">Sine transform pair</option></select>
-<label for="parameter" id="plabel">Time constant τ (s)</label><input id="parameter" type="range" min=".25" max="3" step=".05" value="1"><span id="pvalue">1.00</span>
-<div id="rc-only"><label for="initial">Initial capacitor voltage (V)</label><input id="initial" type="range" min="-1" max="2" step=".05" value=".5"><span id="ivalue">0.50 V</span></div>
-<label for="cursor">Time cursor (s)</label><input id="cursor" type="range" min="0" max="12" step=".02" value="1"><span id="tvalue">1.00 s</span>
-<p><button type="button" id="export">Export samples as CSV</button></p>
-</div><div>
-<svg id="plot" viewBox="0 0 640 312" role="img" aria-label="Response against time with a movable time cursor"></svg>
-<p class="key" id="legend">Solid: actual response. Dashed: response from zero initial state. Horizontal axis: time in seconds.</p>
 <svg id="circuit" viewBox="0 0 640 122" role="img" aria-label="RC low-pass circuit and capacitor voltage level">
 <g fill="none" stroke="#c1d4e8" stroke-width="3"><path d="M75 35 H150 l10 -10 l12 20 l12 -20 l12 20 l12 -20 l12 10 H300 V58 M280 58 H320 M280 70 H320 M300 70 V104 H75 V84 M75 56 V35"/><circle cx="75" cy="70" r="14"/></g>
 <g fill="#c1d4e8" font-family="system-ui" font-size="17"><text x="85" y="24">1 V step</text><text x="71" y="67" font-size="12">+</text><text x="72" y="80" font-size="12">−</text><text x="164" y="18">R</text><text x="326" y="70">C</text><text x="454" y="30">Capacitor voltage</text></g>
 <rect x="464" y="51" width="144" height="24" fill="#172d47" stroke="#6c849b" rx="4"/><rect id="bar" x="512" y="52" width="0" height="22" fill="#6de5d0" rx="3"/>
-<text id="meter" x="464" y="105" fill="#f2f7ff" font-size="17" font-family="system-ui"></text></svg>
-<output id="reading" aria-live="polite">Enable JavaScript for interactive readings. The equations and worked examples remain available below.</output>
-<output id="pair">H(s) = 1/(τs + 1)</output>
-</div></div>
+<text id="meter" x="464" y="105" fill="#f2f7ff" font-size="17" font-family="system-ui"></text></svg><output id="reading" aria-live="polite">Enable JavaScript for interactive readings. The equations and worked examples remain available below.</output><div class="controls">
+<label for="mode">Experiment</label><select id="mode"><option value="rc">RC low-pass step response</option><option value="decay">Exponential decay</option><option value="sine">Sine transform pair</option></select>
+<label for="parameter" id="plabel">Time constant τ (s)</label><input id="parameter" type="range" min=".25" max="3" step=".05" value="1"><span id="pvalue">1.00</span>
+<div id="rc-only"><label for="initial">Initial capacitor voltage (V)</label><input id="initial" type="range" min="-1" max="2" step=".05" value=".5"><span id="ivalue">0.50 V</span></div>
+<label for="cursor">Time cursor (s)</label><input id="cursor" type="range" min="0" max="12" step=".02" value="1"><span id="tvalue">1.00 s</span>
+
+</div>
 </section>
-<section class="card" id="math-lab"><h2>3. Derive the transfer function</h2>
+<section class="card" id="response"><h2>Live response and transform</h2><p class="key" id="legend">Solid: actual response. Dashed: response from zero initial state. Horizontal axis: time in seconds.</p><svg id="plot" viewBox="0 0 640 312" role="img" aria-label="Response against time with a movable time cursor"></svg><output id="pair">H(s) = 1/(τs + 1)</output><p><button type="button" id="export">Export samples as CSV</button></p></section><section class="card" id="math-lab"><p class="tag">MATHEMATICS WORKSHOP</p><h2>Derive the transfer function</h2>
 <ol>
 <li><strong>Start in time.</strong> Kirchhoff’s current law gives C dy/dt = (u − y)/R, where y is the capacitor voltage. With τ = RC, this becomes τ dy/dt + y = u.</li>
 <li><strong>Define the one-sided transform.</strong> F(s) = ∫₀∞ f(t)e<sup>−st</sup>dt where the integral converges. Here s is a complex frequency; linearity lets us transform each term separately.</li>
@@ -65,16 +53,17 @@ details{padding:.55rem 0;border-top:1px solid var(--line)}footer{padding:1rem 0 
 <p class="formula">For a 1 V step: Y(s) = 1/[s(τs + 1)] + τy₀/(τs + 1), so y(t) = 1 + (y₀ − 1)e<sup>−t/τ</sup>.</p>
 <p>The transform pairs f(t) = e<sup>−at</sup> ↔ 1/(s + a) and f(t) = sin(ωt) ↔ ω/(s² + ω²) hold for t ≥ 0, with regions of convergence Re(s) &gt; −a and Re(s) &gt; 0, respectively.</p>
 </section>
-<section class="card" id="worked"><h2>4. Worked example: a precharged RC sensor</h2>
+<section class="card" id="worked"><h2>Worked example: a precharged RC sensor</h2>
 <p>Let R = 100 kΩ, C = 10 μF and y₀ = 0.5 V. Then τ = 1 s, H(s) = 1/(s + 1), and the pole is −1 s⁻¹. At 1 s, y = 1 − 0.5/e ≈ 0.816 V. From a discharged state, y = 1 − 1/e ≈ 0.632 V.</p>
 <p><strong>Try it:</strong> Set τ to 1 s and the cursor to 1 s. Move the initial voltage from 0.5 V to 0 V and check both readings. Now set y₀ = 1.5 V and predict the direction of motion before viewing the plot. Export the samples as evidence.</p>
 </section>
-<section class="card" id="check"><h2>5. Check your understanding</h2>
+<section class="card" id="check"><h2>Check your understanding</h2>
 <details><summary>Can a transfer function tell you the initial capacitor voltage?</summary><p>No. The input-to-output transfer function is identical for a charged and discharged capacitor. To predict the complete trajectory, use the measured initial voltage or state as a separate model input.</p></details>
 <details><summary>What happens to the pole if τ doubles?</summary><p>Its real coordinate halves in magnitude and moves toward zero. The same fractional settling takes twice as long.</p></details>
 <details><summary>Why is Y(s)/U(s) not generally H(s) when y₀ ≠ 0?</summary><p>The output also includes the zero-input term τy₀/(τs + 1). H(s) isolates the response due to the input under zero initial conditions.</p></details>
 <details><summary>What is the transfer function for 2 dy/dt + 3y = 6u?</summary><p>G(s) = 6/(2s + 3) under zero initial conditions. The pole is −1.5 s⁻¹ and the steady-state gain is 2.</p></details>
 </section>
-<footer><a href="index.html">Return to the course catalogue</a> · Next: 2.2 Block diagrams and interconnections</footer>
+</div></div><footer><a href="index.html">Return to the course catalogue</a> · Next: 2.2 Block diagrams and interconnections</footer>
 </main>
+<script type="application/json" id="guided-stage-data">[{"title":"Start with the circuit","story":"A sensor is powered up while its capacitor still holds charge.","task":"Predict whether the capacitor voltage jumps to the source voltage at switch-on.","answer":"No. A finite current cannot change the ideal capacitor voltage instantaneously. The trajectory starts at its stored voltage.","target":"lab"},{"title":"Predict the charged response","story":"A 1 V step drives the same RC circuit from either a charged or discharged state.","task":"With τ = 1 s and initial voltage 0.5 V, compare both readings at 1 s.","answer":"The charged run reads about 0.816 V and the zero-state run about 0.632 V. Both approach 1 V.","target":"response"},{"title":"Change the time constant","story":"The time constant tells you how long the capacitor takes to close a fixed fraction of the gap to equilibrium.","task":"Double τ from 1 s to 2 s. Predict what happens to the time to reach 63.2% of the total change.","answer":"That time doubles: the circuit covers about 63.2% of the initial-to-final gap at t = τ.","target":"response"},{"title":"Write the time-domain model","story":"Use current conservation, the resistor law and the capacitor relation.","task":"Express resistor current as a function of the input and the capacitor voltage. Write the differential equation.","answer":"i = (u − y)/R = C dy/dt. Multiplying by R gives RC dy/dt + y = u.","target":"math-lab"},{"title":"Transform the derivative","story":"The one-sided Laplace transform keeps track of the initial state.","task":"What term must accompany sY(s) when you transform the derivative?","answer":"Subtract y(0⁻). Here the capacitor voltage is continuous, so this equals the initial voltage used in the simulation.","target":"math-lab"},{"title":"Separate input and initial state","story":"The total output is the sum of a zero-state response and a zero-input response.","task":"Does changing initial voltage change H(s)?","answer":"No. H(s) = 1/(τs + 1) relates input to output from zero initial state. The added term is τy₀/(τs + 1).","target":"math-lab"},{"title":"Read the pole","story":"A pole gives a rate of decay in a stable first-order model.","task":"Set τ = 2 s; predict the pole and check the transform readout.","answer":"The pole is −0.5 s⁻¹. It is closer to the imaginary axis than the −1 s⁻¹ pole for τ = 1 s, giving slower settling.","target":"lab"},{"title":"Explore transform pairs","story":"Exponentials and sinusoids recur in circuit and mechanical responses.","task":"Choose sine and set ω = 2 rad/s. What expression should appear beneath the graph?","answer":"F(s) = 2/(s² + 4). The time-domain period is π seconds.","target":"response"},{"title":"Work and record an example","story":"A 100 kΩ resistor and 10 μF capacitor give τ = 1 s.","task":"Use initial voltage 1.5 V, predict the direction of response, and export the samples.","answer":"The voltage decays toward 1 V from above. An initial voltage below 1 V rises toward 1 V instead.","target":"worked"},{"title":"Review the lesson","story":"Model equations predict both input response and release of stored energy.","task":"Try the checkpoint for 2 dy/dt + 3y = 6u. State the pole and steady-state gain.","answer":"H(s) = 6/(2s + 3), pole −1.5 s⁻¹, DC gain 2. This assumes zero initial state.","target":"check"}]</script>
 </body></html>

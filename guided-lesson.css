@@ -1,0 +1,12 @@
+/* Shared shell for the ControlLab guided lesson format. */
+.guided-header{display:flex;align-items:baseline;gap:10px 22px;flex-wrap:wrap;padding:18px 0;border-bottom:1px solid #354759}
+.guided-header nav{display:flex;flex-wrap:wrap;gap:8px 14px}.guided-header small{margin-left:auto}
+.guided-layout{display:grid;grid-template-columns:minmax(205px,265px) minmax(0,1fr);gap:16px;align-items:start}
+.guided-workspace{min-width:0}.guided-workspace>section:first-child,.guided-path{margin-top:0!important}
+.guided-path{position:sticky;top:12px}.guided-path .steps{display:grid;gap:6px;margin:12px 0}.guided-path .steps button{text-align:left;font-size:.9rem}
+.guided-path .steps button[aria-current="step"]{background:#21434b;border-color:#63d8ca}.guided-path .steps button.done::after{content:" ✓";color:#63d8ca}
+.guided-progress{height:7px;border-radius:8px;overflow:hidden;background:#101820;margin-top:8px}
+.guided-progress i{display:block;width:0;height:100%;background:#63d8ca}.guided-task{border-left:3px solid #63d8ca;background:#19313a;padding:12px}
+.guided-buttons{display:flex;gap:8px;flex-wrap:wrap}.guided-buttons .primary{background:#1d605f;border-color:#63d8ca}button:disabled{opacity:.55;cursor:default}
+@media(max-width:790px){.guided-layout{grid-template-columns:minmax(0,1fr)}.guided-path{position:static}.guided-path .steps{grid-template-columns:repeat(2,minmax(0,1fr))}.guided-header small{margin-left:0}}
+@media(max-width:400px){.guided-path .steps{grid-template-columns:1fr}}
