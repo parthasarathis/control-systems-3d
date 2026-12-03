@@ -70,6 +70,7 @@ details{padding:.55rem 0;border-top:1px solid var(--line)}footer{padding:1rem 0 
 <p><strong>Try it:</strong> Set τ to 1 s and the cursor to 1 s. Move the initial voltage from 0.5 V to 0 V and check both readings. Now set y₀ = 1.5 V and predict the direction of motion before viewing the plot. Export the samples as evidence.</p>
 </section>
 <section class="card" id="check"><h2>5. Check your understanding</h2>
+<details><summary>Can a transfer function tell you the initial capacitor voltage?</summary><p>No. The input-to-output transfer function is identical for a charged and discharged capacitor. To predict the complete trajectory, use the measured initial voltage or state as a separate model input.</p></details>
 <details><summary>What happens to the pole if τ doubles?</summary><p>Its real coordinate halves in magnitude and moves toward zero. The same fractional settling takes twice as long.</p></details>
 <details><summary>Why is Y(s)/U(s) not generally H(s) when y₀ ≠ 0?</summary><p>The output also includes the zero-input term τy₀/(τs + 1). H(s) isolates the response due to the input under zero initial conditions.</p></details>
 <details><summary>What is the transfer function for 2 dy/dt + 3y = 6u?</summary><p>G(s) = 6/(2s + 3) under zero initial conditions. The pole is −1.5 s⁻¹ and the steady-state gain is 2.</p></details>
